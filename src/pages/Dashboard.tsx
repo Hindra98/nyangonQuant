@@ -1,17 +1,26 @@
 import { Seo } from "../components/Seo";
 import { Card, KpiCard, StateCard } from "../components/Cards";
+import { AssetsTable } from "../components/AssetsTable";
+import { LineChart } from "../components/LineChart";
+import { Donut } from "../components/Donut";
+import { Delta } from "../components/Delta";
 import { Page, PageHead } from "../components/Page";
 import { useI18n } from "../lib/i18n";
 import { fmt, fmtDate } from "../lib/format";
+import { CHART } from "../lib/theme";
 import { useMarketData } from "../hooks/useMarketData";
+
+const Mini = ({ label, children }: { label: string; children: React.ReactNode }) => (
+  <div className="rounded-xl border border-white/8 bg-night-950/40 p-4"><dt className="text-xs font-semibold text-slate-400">{label}</dt><dd className="mt-1.5 text-2xl font-extrabold text-white">{children}</dd></div>
+);
 
 export default function Dashboard() {
   const { t, lang } = useI18n();
-  const { data, status, refresh } = useMarketData();
+  const { data: d, status, refresh } = useMarketData();
   const statusLabel = { loading: t("dash.loading"), online: t("dash.online"), stale: t("dash.stale"), offline: t("dash.offline") }[status];
   const dot = { loading: "bg-slate-500", online: "bg-up", stale: "bg-warn", offline: "bg-down" }[status];
-  const dir = (d: number | null) => (d === null ? null : d > 0 ? t("dash.interp.up") : d < 0 ? t("dash.interp.down") : t("dash.interp.flat"));
-  const d = data;
+  const dir = (x: number | null) => (x === null ? null : x > 0 ? t("dash.interp.up") : x < 0 ? t("dash.interp.down") : t("dash.interp.flat"));
+  const hist = d?.history ?? [];
 
   return (
     <Page>
@@ -27,11 +36,11 @@ export default function Dashboard() {
       </div>
 
       {d && (
-        <>
+        <div className="space-y-4">
           <div className="grid gap-4 md:grid-cols-3">
-            <KpiCard title={t("dash.ngi")} value={d.ngi} delta={d.dNgi} digits={4} deltaDigits={4} spark={d.history?.ngi}
+            <KpiCard title={t("dash.ngi")} value={d.ngi} delta={d.dNgi} digits={4} deltaDigits={4} spark={hist.map((p) => p.ngi)} color={CHART.ngi}
               extra={<p className="text-slate-400">{t("dash.updated")} : {fmtDate(d.lastUpdated, lang)}</p>} />
-            <KpiCard title={t("dash.breadth")} value={d.marketBreadth} suffix=" %" delta={d.dBreadth} digits={2} deltaDigits={2} spark={d.history?.breadth} color="#22c55e"
+            <KpiCard title={t("dash.breadth")} value={d.marketBreadth} suffix=" %" delta={d.dBreadth} digits={2} deltaDigits={2} spark={hist.map((p) => p.breadth)} color={CHART.breadth}
               extra={<>
                 <div className="h-2 overflow-hidden rounded-full bg-night-700" role="img" aria-label={`${d.marketBreadth} %`}><div className="h-full rounded-full bg-up" style={{ width: `${Math.min(100, Math.max(0, d.marketBreadth))}%` }} /></div>
                 {d.participationLevel && <p className="mt-2">{t("dash.level")} : <strong className="text-white">{d.participationLevel}</strong></p>}
@@ -39,11 +48,38 @@ export default function Dashboard() {
             <KpiCard title={t("dash.beu")} value={d.beu} delta={d.dBeu} digits={2} deltaDigits={2}
               extra={<p>{t("dash.interp")} : <strong className="text-white">{d.beuInterpretation ?? dir(d.dBeu) ?? "—"}</strong></p>} />
           </div>
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2">
             <StateCard title={t("dash.state")} value={d.marketState} />
             <StateCard title={t("dash.regime")} value={d.marketRegime} />
           </div>
-          <Card className="mt-4">
+
+          {/* Ligne 1 : tableau + indicateurs clés */}
+          <div className="grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+            <Card>
+              <h2 className="mb-3 font-bold text-white">{t("dash.opps")}</h2>
+              {d.assets.length ? <AssetsTable assets={d.assets} /> : <p className="text-slate-500">—</p>}
+            </Card>
+            <Card>
+              <h2 className="mb-3 font-bold text-white">{t("dash.keys")}</h2>
+              <dl className="grid grid-cols-2 gap-3">
+                <Mini label="NGI">{fmt(d.ngi, 4, lang)}<div className="text-sm"><Delta value={d.dNgi} /></div></Mini>
+                <Mini label="Market Breadth">{fmt(d.marketBreadth, 1, lang)} %<div className="text-sm"><Delta value={d.dBreadth} digits={1} suffix=" %" /></div></Mini>
+                <Mini label={t("dash.btc")}><span className={d.btcChange === null ? "" : d.btcChange >= 0 ? "text-up" : "text-down"}>{fmt(d.btcChange, 1, lang, true)} %</span></Mini>
+                <Mini label={t("dash.assets")}>{fmt(d.assetsAnalyzed, 0, lang)}</Mini>
+              </dl>
+            </Card>
+          </div>
+
+          {/* Ligne 2 : graphique + répartition */}
+          <div className="grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+            <Card><h2 className="mb-3 font-bold text-white">{t("dash.chartTitle")}</h2><LineChart points={hist} /></Card>
+            <Card>
+              <h2 className="mb-4 font-bold text-white">{t("dash.distTitle")}</h2>
+              {d.distribution ? <Donut dist={d.distribution} /> : <p className="text-slate-500">—</p>}
+            </Card>
+          </div>
+
+          <Card>
             <h2 className="text-sm font-semibold text-slate-400">{t("dash.info")}</h2>
             <dl className="mt-4 grid grid-cols-2 gap-6 lg:grid-cols-4">
               <div><dt className="text-xs text-slate-500">{t("dash.assets")}</dt><dd className="text-2xl font-extrabold text-white">{fmt(d.assetsAnalyzed, 0, lang)}</dd></div>
@@ -52,7 +88,7 @@ export default function Dashboard() {
               <div><dt className="text-xs text-slate-500">{t("dash.api")}</dt><dd className="flex items-center gap-2 text-lg font-bold text-white"><span className={`size-2.5 rounded-full ${dot}`} />{statusLabel}</dd></div>
             </dl>
           </Card>
-        </>
+        </div>
       )}
       {!d && status === "loading" && <p className="text-slate-500">{t("dash.loading")}</p>}
     </Page>

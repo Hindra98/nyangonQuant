@@ -1,5 +1,5 @@
 {
-  "rewrites": [{ "source": "/((?!assets/|mock/).*)", "destination": "/index.html" }],
+  "rewrites": [{ "source": "/((?!assets/|mock/|logos/).*)", "destination": "/index.html" }],
   "headers": [
     { "source": "/(.*)", "headers": [
       { "key": "X-Content-Type-Options", "value": "nosniff" },

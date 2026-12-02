@@ -3,7 +3,7 @@ import { fetchMarket, type MarketData } from "../lib/market";
 import { API } from "../lib/site";
 
 export type ApiStatus = "loading" | "online" | "stale" | "offline";
-const KEY = "nq:last-valid";
+const KEY = "nq:last-valid-v2";
 
 function readCache(): MarketData | null {
   try { const s = localStorage.getItem(KEY); return s ? (JSON.parse(s) as MarketData) : null; } catch { return null; }

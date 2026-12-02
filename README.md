@@ -28,3 +28,10 @@ Vercel ou Netlify : build `npm run build`, dossier `dist`. `vercel.json` gère l
 
 ## SEO : étape suivante recommandée
 Le site est une SPA (Google exécute le JavaScript). Pour un SEO maximal, ajoutez du pré-rendu statique (`vite-react-ssg`) et une image `public/og-image.png` (1200×630).
+
+## Dashboard : format des données (voir `public/mock/market.json`)
+- `assets[]` : `rank, symbol, name, o_r, i, risk, u, v, t, color` et `logo` optionnel (ex. `/logos/btc.svg`, à placer dans `public/logos/`). Sans `logo`, une pastille colorée avec l'initiale est affichée.
+- `history[]` : `{ t (ISO UTC), ngi (0–1), breadth (en %) }`, trié ou non. Le graphique trace la Breadth ÷ 100.
+- `distribution` : `qualified, watch_priority, watch_secondary, invalid_data` (nombres d'actifs).
+- `btc_change` : variation BTC 24 h en %.
+- Couleurs des graphiques : `src/lib/theme.ts`.

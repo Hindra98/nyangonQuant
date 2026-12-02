@@ -40,6 +40,10 @@ const fr = {
   "about.future": "Perspectives", "about.futureT": "Historique des indices, graphiques, historique des régimes, Top 20, puis accès API pour les professionnels.",
   "contact.title": "Contact | NyangonQuant", "contact.desc": "Contactez l'équipe NyangonQuant par e-mail, X, Telegram ou TikTok.",
   "contact.h1": "Contact", "contact.lead": "Une question sur NyangonQuant ? Écrivez-nous.", "contact.btn": "Contacter l'équipe", "contact.email": "E-mail professionnel", "contact.social": "Réseaux officiels",
+  "dash.opps": "Meilleures opportunités", "dash.keys": "Indicateurs clés", "dash.btc": "BTC Change (24h)",
+  "dash.chartTitle": "Évolution du NGI et de la Market Breadth", "dash.chartNote": "Market Breadth ramenée à l'échelle 0–1 (% ÷ 100). Heures en UTC.",
+  "dash.distTitle": "Répartition des actifs", "dash.assetsUnit": "actifs", "dash.noChart": "Pas assez de données pour tracer le graphique.",
+  "tbl.rank": "#", "tbl.symbol": "Symbole", "tbl.name": "Nom", "nav.close": "Fermer le menu",
 } as const;
 
 type Key = keyof typeof fr;
@@ -83,6 +87,10 @@ const en: Record<Key, string> = {
   "about.future": "Outlook", "about.futureT": "Index history, charts, regime history, Top 20, then API access for professionals.",
   "contact.title": "Contact | NyangonQuant", "contact.desc": "Contact the NyangonQuant team by e-mail, X, Telegram or TikTok.",
   "contact.h1": "Contact", "contact.lead": "A question about NyangonQuant? Write to us.", "contact.btn": "Contact the team", "contact.email": "Professional e-mail", "contact.social": "Official channels",
+  "dash.opps": "Best opportunities", "dash.keys": "Key indicators", "dash.btc": "BTC Change (24h)",
+  "dash.chartTitle": "NGI and Market Breadth over time", "dash.chartNote": "Market Breadth scaled to 0–1 (% ÷ 100). Times in UTC.",
+  "dash.distTitle": "Asset distribution", "dash.assetsUnit": "assets", "dash.noChart": "Not enough data to draw the chart.",
+  "tbl.rank": "#", "tbl.symbol": "Symbol", "tbl.name": "Name", "nav.close": "Close menu",
 };
 
 export type Lang = "fr" | "en";
