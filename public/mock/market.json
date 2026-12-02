@@ -1,0 +1,6 @@
+{
+  "ngi": 0.6986, "market_breadth": 6.67, "dngi": 0.0123, "dbreadth": -0.42,
+  "beu": 0.0, "dbeu": 0.0, "market_state": "EQUILIBRIUM", "market_regime": "TRANSITION",
+  "assets_analyzed": 90, "top20_count": 20, "last_updated": "2026-11-27T12:00:00Z",
+  "history": { "ngi": [0.61,0.63,0.62,0.66,0.65,0.68,0.67,0.7,0.69,0.6986], "breadth": [9,8.2,8.8,7.5,7.9,7.1,7.4,6.9,6.8,6.67] }
+}

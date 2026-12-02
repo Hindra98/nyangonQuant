@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+
+@theme {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-night-950: #060b1a;
+  --color-night-900: #0a1226;
+  --color-night-800: #0f1a36;
+  --color-night-700: #1a2850;
+  --color-sky-brand: #38bdf8;
+  --color-up: #22c55e;
+  --color-down: #ef4444;
+  --color-warn: #f59e0b;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-night-950 font-sans text-slate-200 antialiased; font-variant-numeric: tabular-nums; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(60rem 30rem at 85% -10%, rgb(56 189 248 / .12), transparent 60%),
+              radial-gradient(40rem 25rem at -10% 10%, rgb(26 40 80 / .6), transparent 60%);
+}
+:focus-visible { outline: 2px solid var(--color-sky-brand); outline-offset: 3px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
