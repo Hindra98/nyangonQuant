@@ -1,7 +1,7 @@
 import { useWidth } from "../hooks/useWidth";
 import { useI18n } from "../lib/i18n";
 import { CHART } from "../lib/theme";
-import type { HistoryPoint } from "../lib/market";
+import type { HistoryPoint, MarketDataPoint } from "../lib/market";
 import {
   Area,
   CartesianGrid,
@@ -22,7 +22,7 @@ import {
 const H = 280, M = { l: 44, r: 12, t: 12, b: 30 };
 const pad = (n: number) => String(n).padStart(2, "0");
 
-export function LineChart({ points }: { points: HistoryPoint[] }) {
+export function LineChart2({ points }: { points: HistoryPoint[] }) {
   const { t, lang } = useI18n();
   const [ref, w] = useWidth<HTMLDivElement>();
   const data = points.map((p) => ({ x: Date.parse(p.t), ngi: p.ngi, br: p.breadth / 100 }));
@@ -42,6 +42,8 @@ export function LineChart({ points }: { points: HistoryPoint[] }) {
   const last = data[data.length - 1];
   const nf = new Intl.NumberFormat(lang === "fr" ? "fr-FR" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+  console.log("xTicks data:", xTicks);
+  console.log("yTicks data:", yTicks);
   return (
     <div ref={ref} className="w-full">
       <ul className="mb-2 flex gap-4 text-sm text-slate-300">
@@ -70,31 +72,46 @@ export function LineChart({ points }: { points: HistoryPoint[] }) {
     </div>
   );
 }
-export function LineChart2({ points }: { points: HistoryPoint[] }) {
+export function LineChart({ points }: { points: HistoryPoint[] }) {
   const { t, lang } = useI18n();
   const [ref, w] = useWidth<HTMLDivElement>();
-  const data = points.map((p) => ({ x: Date.parse(p.t), ngi: p.ngi, br: p.breadth / 100 }));
-  if (data.length < 2) return <p className="text-slate-500">{t("dash.noChart")}</p>;
+  const dataPoints = [...points]
+  
+  dataPoints.sort((a, b) => a.btcPrice-b.btcPrice);
 
-  const x0 = data[0].x, x1 = data[data.length - 1].x;
-  const top = Math.max(1, Math.ceil(Math.max(...data.map((d) => Math.max(d.ngi, d.br))) / 0.25) * 0.25);
-  const sx = (x: number) => M.l + ((x - x0) / (x1 - x0 || 1)) * (w - M.l - M.r);
-  const sy = (y: number) => M.t + (1 - y / top) * (H - M.t - M.b);
+  const lastBtc = dataPoints[dataPoints.length - 1]?.btcPrice ?? 0;
+  const marketData: MarketDataPoint[] = points.map((p)=>({
+    observation: Date.parse(p.t),
+    ngi: p.ngi,
+    breadth: p.breadth / 100,
+    btcPrice: p.btcPrice,
+    btcPercent: p.btcPrice / lastBtc,
+  }))
+  
+  const top = Math.max(1, Math.ceil(Math.max(...marketData.map((d) => Math.max(d.ngi, d.btcPercent))) / 0.25) * 0.25);
   const yTicks = Array.from({ length: Math.round(top / 0.25) + 1 }, (_, i) => i * 0.25);
+  const nf = new Intl.NumberFormat(lang === "fr" ? "fr-FR" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  const x0 = marketData[0].observation, x1 = marketData[marketData.length - 1].observation;
   const span = x1 - x0;
   const step = span > 12 * 3600_000 ? 4 * 3600_000 : span > 3 * 3600_000 ? 3600_000 : 15 * 60_000;
   const xTicks: number[] = [];
   for (let x = Math.ceil(x0 / step) * step; x <= x1; x += step) xTicks.push(x);
   const hh = (x: number) => { const d = new Date(x); return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`; };
-  const line = (k: "ngi" | "br") => data.map((d) => `${sx(d.x).toFixed(1)},${sy(d[k]).toFixed(1)}`).join(" ");
-  const last = data[data.length - 1];
-  const nf = new Intl.NumberFormat(lang === "fr" ? "fr-FR" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const last = marketData[marketData.length - 1];
 
+  const btcTicks = marketData.map((d) => d.btcPrice).sort();
+
+  console.log("xTicks data:", xTicks);
+  console.log("xTicks.map(x=>hh(x)) data:", xTicks.map(x=>hh(x)));
+  console.log("yTicks data:", yTicks);
+  console.log("btcTicks data:", btcTicks);
   return (
     <div ref={ref} className="w-full">
       <ul className="mb-2 flex gap-4 text-sm text-slate-300">
         <li className="flex items-center gap-2"><span className="size-2.5 rounded-full" style={{ background: CHART.ngi }} />NGI <strong className="text-white">{last.ngi.toFixed(4)}</strong></li>
-        <li className="flex items-center gap-2"><span className="size-2.5 rounded-full" style={{ background: CHART.breadth }} />Breadth <strong className="text-white">{(last.br * 100).toFixed(1)} %</strong></li>
+        <li className="flex items-center gap-2"><span className="size-2.5 rounded-full" style={{ background: CHART.breadth }} />Breadth <strong className="text-white">{(last.breadth * 100).toFixed(1)} %</strong></li>
+        <li className="flex items-center gap-2"><span className="size-2.5 rounded-full" style={{ background: CHART.btcPrice }} />BTC Price <strong className="text-white">{nf.format(last.btcPrice)}</strong></li>
       </ul>
       {w > 0 && (
 
@@ -111,8 +128,9 @@ export function LineChart2({ points }: { points: HistoryPoint[] }) {
             <XAxis
               dataKey="observation"
               type="number"
-              domain={[0, 29]}
-              ticks={[0, 5, 10, 15, 20, 25]}
+              domain={[xTicks[0], xTicks[xTicks.length - 1]]}
+              ticks={xTicks}
+              tickFormatter={(val) => hh(val)}
               tick={{ fontSize: 12, fill: "#94a3b8" }}
               stroke="rgba(148,163,184,.15)"
               label={{
@@ -128,8 +146,8 @@ export function LineChart2({ points }: { points: HistoryPoint[] }) {
             <YAxis
               yAxisId="left"
               domain={[0.0, 1.0]}
-              ticks={[0.0, 0.2, 0.4, 0.6, 0.8, 1.0]}
-              tickFormatter={(val) => val.toFixed(1)}
+              ticks={yTicks.map(y=>nf.format(y)).slice(0, 6)}
+              // tickFormatter={(val) => val.toFixed(1)}
               tick={{ fontSize: 12, fill: "#94a3b8" }}
               stroke="rgba(148,163,184,.15)"
               label={{
@@ -149,10 +167,7 @@ export function LineChart2({ points }: { points: HistoryPoint[] }) {
             <YAxis
               yAxisId="right"
               orientation="right"
-              domain={[46150, 48350]}
-              ticks={[
-                46250, 46500, 46750, 47000, 47250, 47500, 47750, 48000, 48250,
-              ]}
+              domain={[btcTicks[0], btcTicks[btcTicks.length - 1]]}
               tick={{ fontSize: 12, fill: "#94a3b8" }}
               stroke="rgba(148,163,184,.15)"
               label={{
@@ -170,16 +185,17 @@ export function LineChart2({ points }: { points: HistoryPoint[] }) {
             />
 
             <Tooltip
-              formatter={(value?: ValueType, name?: NameType) =>
-                name === "BTC"
+              formatter={(value?: ValueType, name?: NameType) =>{
+                console.log("Tooltip formatter:", value, name);
+                return name === "BTC"
                   ? [`$${value?.toLocaleString()}`, name]
-                  : [value, name]
+                  : [value, name]}
               }
               labelFormatter={(label) => <strong>Observation {label}</strong>}
             />
 
             {/* Légende en haut à gauche */}
-            <Legend
+            {/* <Legend
               position={{ x: `19%`, y: -5 }}
               wrapperStyle={{
                 backgroundColor: "rgba(255, 255, 255, 0.9)",
@@ -188,7 +204,7 @@ export function LineChart2({ points }: { points: HistoryPoint[] }) {
                 padding: "6px 12px",
                 fontSize: "12px",
               }}
-            />
+            /> */}
 
             {/* Courbe NGI + Remplissage bleu pâle */}
             <Area
@@ -196,7 +212,7 @@ export function LineChart2({ points }: { points: HistoryPoint[] }) {
               type="linear"
               dataKey="ngi"
               name="NGI"
-              stroke="#38bdf8"
+              stroke={CHART.ngi}
               strokeWidth={2.5}
               fill="#1f77b4"
               fillOpacity={0.12}
@@ -208,9 +224,9 @@ export function LineChart2({ points }: { points: HistoryPoint[] }) {
             <Line
               yAxisId="right"
               type="linear"
-              dataKey="btc"
+              dataKey="btcPrice"
               name="BTC"
-              stroke="#22c55e"
+              stroke={CHART.btcPrice}
               strokeWidth={2.2}
               dot={false}
               isAnimationActive={true}

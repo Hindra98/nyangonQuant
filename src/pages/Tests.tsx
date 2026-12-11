@@ -254,7 +254,7 @@ export default function Tests() {
             <Line
               yAxisId="right"
               type="linear"
-              dataKey="btc"
+              dataKey="btcPrice"
               name="BTC"
               stroke="#22c55e"
               strokeWidth={2.2}
