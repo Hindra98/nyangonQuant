@@ -1,11 +1,12 @@
 import { API } from "./site";
+import type { ApiHistory, ApiIndicators, ApiMarket, ApiTop20 } from "./api-types";
 
 export interface Asset {
   rank: number; symbol: string; name: string;
   or: number | null; i: number | null; risk: number | null; u: number | null; v: number | null; t: number | null;
   color: string | null; logo: string | null;
 }
-export interface HistoryPoint { t: string; ngi: number; breadth: number }
+export interface HistoryPoint { t: string; ngi: number; breadth: number, btcPrice: number }
 export interface Distribution { qualified: number; watchPriority: number; watchSecondary: number; invalidData: number }
 
 export interface MarketData {
@@ -15,87 +16,84 @@ export interface MarketData {
   dBreadth: number | null;
   beu: number | null;
   dBeu: number | null;
+  btcChange: number | null;
   marketState: string | null;
   marketRegime: string | null;
-  participationLevel: string | null;
-  beuInterpretation: string | null;
   assetsAnalyzed: number | null;
   top20Count: number | null;
   lastUpdated: string | null;
-  btcChange: number | null;
+  stale: boolean;
+  cacheAgeSeconds: number | null;
+  mock: boolean;
   assets: Asset[];
   distribution: Distribution | null;
   history: HistoryPoint[];
 }
 
-type Raw = Record<string, unknown>;
-
-const num = (v: unknown): number | null => {
-  const n = typeof v === "string" ? Number(v) : v;
-  return typeof n === "number" && Number.isFinite(n) ? n : null;
-};
+const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const str = (v: unknown): string | null => (typeof v === "string" && v.trim() ? v.trim() : null);
-const pick = (r: Raw, ...keys: string[]) => keys.map((k) => r[k]).find((v) => v !== undefined && v !== null);
-const rec = (v: unknown): Raw => (v && typeof v === "object" ? (v as Raw) : {});
 
-const toAssets = (v: unknown): Asset[] =>
-  Array.isArray(v)
-    ? v.flatMap((x, idx) => {
-        const r = rec(x); const symbol = str(r.symbol);
-        if (!symbol) return [];
-        return [{ rank: num(r.rank) ?? idx + 1, symbol: symbol.toUpperCase(), name: str(r.name) ?? symbol,
-          or: num(pick(r, "o_r", "or", "OR")), i: num(r.i), risk: num(r.risk), u: num(r.u), v: num(r.v), t: num(r.t),
-          color: str(r.color), logo: str(r.logo) }];
-      })
-    : [];
+async function get<T extends { success: boolean }>(name: string, signal: AbortSignal): Promise<T> {
+  const url = API.mock ? `/mock/v1/${name}.json` : `/api/v1/${name}`;
+  const res = await fetch(url, { headers: { Accept: "application/json" }, cache: "no-store", signal: AbortSignal.any([signal, AbortSignal.timeout(API.timeoutMs)]) });
+  if (!res.ok) throw new Error(`API ${res.status}`);
+  const body = (await res.json()) as T;
+  if (!body.success) throw new Error("API success=false");
+  return body;
+}
 
-const toHistory = (v: unknown): HistoryPoint[] =>
-  Array.isArray(v)
-    ? v.flatMap((x) => {
-        const r = rec(x); const t = str(pick(r, "t", "time", "timestamp"));
-        const ngi = num(r.ngi), breadth = num(pick(r, "breadth", "market_breadth"));
-        return t && ngi !== null && breadth !== null && !Number.isNaN(Date.parse(t)) ? [{ t, ngi, breadth }] : [];
-      }).sort((a, b) => Date.parse(a.t) - Date.parse(b.t))
-    : [];
+/** Historique : fenêtre des 24 dernières heures, au plus ~200 points. */
+function toHistory(h: ApiHistory | null): HistoryPoint[] {
+  if (!h || !Array.isArray(h.history)) return [];
+  const pts = h.history
+    .map((x) => ({ ms: Date.parse(x.timestamp), t: x.timestamp, ngi: num(x.ngi), breadth: num(x.market_breadth), btcPrice: num(x.btc_price) }))
+    .filter((x): x is { ms: number; t: string; ngi: number; breadth: number, btcPrice: number } => !Number.isNaN(x.ms) && x.ngi !== null && x.breadth !== null && x.btcPrice !== null)
+    .sort((a, b) => a.ms - b.ms);
+  if (!pts.length) return [];
+  const from = pts[pts.length - 1].ms - 24 * 3600_000;
+  const win = pts.filter((p) => p.ms >= from);
+  const step = Math.ceil(win.length / 200);
+  return win.filter((_, i) => i % step === 0 || i === win.length - 1).map(({ t, ngi, breadth, btcPrice }) => ({ t, ngi, breadth, btcPrice }));
+}
 
-const toDistribution = (v: unknown): Distribution | null => {
-  const r = rec(v);
-  const q = num(r.qualified), wp = num(r.watch_priority), ws = num(r.watch_secondary), inv = num(r.invalid_data);
-  return q === null || wp === null || ws === null || inv === null ? null : { qualified: q, watchPriority: wp, watchSecondary: ws, invalidData: inv };
-};
-
-/** Adaptez UNIQUEMENT cette fonction si les noms de champs de l'API changent. */
-export function normalize(raw: Raw): MarketData {
-  const ngi = num(pick(raw, "ngi", "NGI"));
-  const marketBreadth = num(pick(raw, "market_breadth", "marketBreadth", "breadth"));
-  if (ngi === null || marketBreadth === null) throw new Error("Invalid API payload");
-  return {
-    ngi, marketBreadth,
-    dNgi: num(pick(raw, "dngi", "dNGI", "d_ngi")),
-    dBreadth: num(pick(raw, "dbreadth", "dBreadth", "d_breadth")),
-    beu: num(pick(raw, "beu", "BEU")),
-    dBeu: num(pick(raw, "dbeu", "dBEU", "d_beu")),
-    marketState: str(pick(raw, "market_state", "marketState")),
-    marketRegime: str(pick(raw, "market_regime", "marketRegime")),
-    participationLevel: str(pick(raw, "participation_level", "breadth_level")),
-    beuInterpretation: str(pick(raw, "beu_interpretation")),
-    assetsAnalyzed: num(pick(raw, "assets_analyzed", "assetsAnalyzed")),
-    top20Count: num(pick(raw, "top20_count", "top20Count")),
-    lastUpdated: str(pick(raw, "last_updated", "lastUpdated")),
-    btcChange: num(pick(raw, "btc_change", "btcChange", "btc_change_24h")),
-    assets: toAssets(raw.assets),
-    distribution: toDistribution(raw.distribution),
-    history: toHistory(raw.history),
-  };
+/** Variation du BEU = dernier point d'historique moins le précédent (l'API ne fournit pas dBEU). */
+function lastBeuDelta(h: ApiHistory | null): number | null {
+  const v = (h?.history ?? []).map((x) => num(x.beu)).filter((n): n is number => n !== null);
+  return v.length >= 2 ? v[v.length - 1] - v[v.length - 2] : null;
 }
 
 export async function fetchMarket(signal: AbortSignal): Promise<MarketData> {
-  const timeout = AbortSignal.timeout(API.timeoutMs);
-  const res = await fetch(API.url, {
-    headers: { Accept: "application/json" },
-    cache: "no-store",
-    signal: AbortSignal.any([signal, timeout]),
-  });
-  if (!res.ok) throw new Error(`API ${res.status}`);
-  return normalize((await res.json()) as Raw);
+  const [m, ind, top, hist] = await Promise.allSettled([
+    get<ApiMarket>("market", signal), get<ApiIndicators>("indicators", signal),
+    get<ApiTop20>("top20", signal), get<ApiHistory>("history", signal),
+  ]);
+  if (m.status !== "fulfilled") throw new Error("market unavailable"); // seul /market est indispensable
+  const mk = m.value.market;
+  const ngi = num(mk?.ngi), marketBreadth = num(mk?.market_breadth);
+  if (ngi === null || marketBreadth === null) throw new Error("Invalid API payload");
+  const i = ind.status === "fulfilled" ? ind.value.indicators : null;
+  const h = hist.status === "fulfilled" ? hist.value : null;
+  const cc = mk.classification_counts;
+  const cache = m.value.cache;
+
+  return {
+    ngi, marketBreadth,
+    dNgi: num(i?.dngi), dBreadth: num(i?.dbreadth), beu: num(i?.beu), dBeu: lastBeuDelta(h),
+    btcChange: num(mk.btc_change_percent),
+    marketState: str(mk.market_state), marketRegime: str(mk.market_regime),
+    assetsAnalyzed: num(mk.assets_count),
+    top20Count: top.status === "fulfilled" ? num(top.value.count) : null,
+    lastUpdated: str(m.value.timestamp),
+    stale: cache?.stale === true,
+    cacheAgeSeconds: num(cache?.age_seconds),
+    mock: API.mock,
+    assets: top.status === "fulfilled" && Array.isArray(top.value.ranking)
+      ? top.value.ranking.map((r, idx) => ({
+          rank: idx + 1, symbol: String(r.symbol).toUpperCase(), name: r.name ?? r.symbol,
+          or: num(r.o_r), i: num(r.I), risk: num(r.risk), u: num(r.U), v: num(r.V), t: num(r.T), color: null, logo: null,
+        }))
+      : [],
+    distribution: cc ? { qualified: cc.qualified_5_of_5, watchPriority: cc.watch_priority_4_of_5, watchSecondary: cc.watch_secondary_3_of_5, invalidData: cc.invalid_data } : null,
+    history: toHistory(h),
+  };
 }

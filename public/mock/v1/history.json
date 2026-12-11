@@ -1,0 +1,498 @@
+{
+  "success": true,
+  "technology": "NyangonQuant",
+  "count": 49,
+  "total_observations": 49,
+  "history": [
+    {
+      "timestamp": "2026-11-26T12:00:00Z",
+      "ngi": 0.493,
+      "market_breadth": 56.49,
+      "btc_price": 98000,
+      "btc_change_percent": 1.8,
+      "dngi": null,
+      "dbreadth": null,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T12:30:00Z",
+      "ngi": 0.5244,
+      "market_breadth": 57.45,
+      "btc_price": 98030,
+      "btc_change_percent": 1.8,
+      "dngi": 0.0314,
+      "dbreadth": 0.96,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T13:00:00Z",
+      "ngi": 0.5373,
+      "market_breadth": 59.14,
+      "btc_price": 98060,
+      "btc_change_percent": 1.8,
+      "dngi": 0.0129,
+      "dbreadth": 1.69,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T13:30:00Z",
+      "ngi": 0.5338,
+      "market_breadth": 59.46,
+      "btc_price": 98090,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0035,
+      "dbreadth": 0.32,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T14:00:00Z",
+      "ngi": 0.5462,
+      "market_breadth": 58.21,
+      "btc_price": 98120,
+      "btc_change_percent": 1.8,
+      "dngi": 0.0124,
+      "dbreadth": -1.25,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T14:30:00Z",
+      "ngi": 0.5574,
+      "market_breadth": 55.33,
+      "btc_price": 98150,
+      "btc_change_percent": 1.8,
+      "dngi": 0.0112,
+      "dbreadth": -2.88,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T15:00:00Z",
+      "ngi": 0.5781,
+      "market_breadth": 56.42,
+      "btc_price": 98180,
+      "btc_change_percent": 1.8,
+      "dngi": 0.0207,
+      "dbreadth": 1.09,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T15:30:00Z",
+      "ngi": 0.5688,
+      "market_breadth": 52.04,
+      "btc_price": 98210,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0093,
+      "dbreadth": -4.38,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T16:00:00Z",
+      "ngi": 0.588,
+      "market_breadth": 53.12,
+      "btc_price": 98240,
+      "btc_change_percent": 1.8,
+      "dngi": 0.0192,
+      "dbreadth": 1.08,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T16:30:00Z",
+      "ngi": 0.5816,
+      "market_breadth": 49.48,
+      "btc_price": 98270,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0064,
+      "dbreadth": -3.64,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T17:00:00Z",
+      "ngi": 0.5904,
+      "market_breadth": 47.22,
+      "btc_price": 98300,
+      "btc_change_percent": 1.8,
+      "dngi": 0.0088,
+      "dbreadth": -2.26,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T17:30:00Z",
+      "ngi": 0.5762,
+      "market_breadth": 48.06,
+      "btc_price": 98330,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0142,
+      "dbreadth": 0.84,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T18:00:00Z",
+      "ngi": 0.5367,
+      "market_breadth": 48.01,
+      "btc_price": 98360,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0395,
+      "dbreadth": -0.05,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T18:30:00Z",
+      "ngi": 0.5319,
+      "market_breadth": 52.18,
+      "btc_price": 98390,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0048,
+      "dbreadth": 4.17,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T19:00:00Z",
+      "ngi": 0.5158,
+      "market_breadth": 53.24,
+      "btc_price": 98420,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0161,
+      "dbreadth": 1.06,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T19:30:00Z",
+      "ngi": 0.5244,
+      "market_breadth": 54.85,
+      "btc_price": 98450,
+      "btc_change_percent": 1.8,
+      "dngi": 0.0086,
+      "dbreadth": 1.61,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T20:00:00Z",
+      "ngi": 0.5132,
+      "market_breadth": 56.27,
+      "btc_price": 98480,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0112,
+      "dbreadth": 1.42,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T20:30:00Z",
+      "ngi": 0.4889,
+      "market_breadth": 59.46,
+      "btc_price": 98510,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0243,
+      "dbreadth": 3.19,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T21:00:00Z",
+      "ngi": 0.5123,
+      "market_breadth": 62.68,
+      "btc_price": 98540,
+      "btc_change_percent": 1.8,
+      "dngi": 0.0234,
+      "dbreadth": 3.22,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T21:30:00Z",
+      "ngi": 0.4999,
+      "market_breadth": 65.14,
+      "btc_price": 98570,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0124,
+      "dbreadth": 2.46,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T22:00:00Z",
+      "ngi": 0.5114,
+      "market_breadth": 65.16,
+      "btc_price": 98600,
+      "btc_change_percent": 1.8,
+      "dngi": 0.0115,
+      "dbreadth": 0.02,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T22:30:00Z",
+      "ngi": 0.5346,
+      "market_breadth": 67.16,
+      "btc_price": 98630,
+      "btc_change_percent": 1.8,
+      "dngi": 0.0232,
+      "dbreadth": 2.0,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T23:00:00Z",
+      "ngi": 0.5253,
+      "market_breadth": 66.3,
+      "btc_price": 98660,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0093,
+      "dbreadth": -0.86,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-26T23:30:00Z",
+      "ngi": 0.552,
+      "market_breadth": 66.46,
+      "btc_price": 98690,
+      "btc_change_percent": 1.8,
+      "dngi": 0.0267,
+      "dbreadth": 0.16,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T00:00:00Z",
+      "ngi": 0.5774,
+      "market_breadth": 62.54,
+      "btc_price": 98720,
+      "btc_change_percent": 1.8,
+      "dngi": 0.0254,
+      "dbreadth": -3.92,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T00:30:00Z",
+      "ngi": 0.6058,
+      "market_breadth": 59.97,
+      "btc_price": 98750,
+      "btc_change_percent": 1.8,
+      "dngi": 0.0284,
+      "dbreadth": -2.57,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T01:00:00Z",
+      "ngi": 0.6017,
+      "market_breadth": 60.56,
+      "btc_price": 98780,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0041,
+      "dbreadth": 0.59,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T01:30:00Z",
+      "ngi": 0.6087,
+      "market_breadth": 57.71,
+      "btc_price": 98810,
+      "btc_change_percent": 1.8,
+      "dngi": 0.007,
+      "dbreadth": -2.85,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T02:00:00Z",
+      "ngi": 0.6202,
+      "market_breadth": 57.07,
+      "btc_price": 98840,
+      "btc_change_percent": 1.8,
+      "dngi": 0.0115,
+      "dbreadth": -0.64,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T02:30:00Z",
+      "ngi": 0.6627,
+      "market_breadth": 55.94,
+      "btc_price": 98870,
+      "btc_change_percent": 1.8,
+      "dngi": 0.0425,
+      "dbreadth": -1.13,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T03:00:00Z",
+      "ngi": 0.6775,
+      "market_breadth": 54.88,
+      "btc_price": 98900,
+      "btc_change_percent": 1.8,
+      "dngi": 0.0148,
+      "dbreadth": -1.06,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T03:30:00Z",
+      "ngi": 0.6773,
+      "market_breadth": 56.75,
+      "btc_price": 98930,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0002,
+      "dbreadth": 1.87,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T04:00:00Z",
+      "ngi": 0.6759,
+      "market_breadth": 57.68,
+      "btc_price": 98960,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0014,
+      "dbreadth": 0.93,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T04:30:00Z",
+      "ngi": 0.6858,
+      "market_breadth": 61.71,
+      "btc_price": 98990,
+      "btc_change_percent": 1.8,
+      "dngi": 0.0099,
+      "dbreadth": 4.03,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T05:00:00Z",
+      "ngi": 0.6673,
+      "market_breadth": 63.08,
+      "btc_price": 99020,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0185,
+      "dbreadth": 1.37,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T05:30:00Z",
+      "ngi": 0.6439,
+      "market_breadth": 65.9,
+      "btc_price": 99050,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0234,
+      "dbreadth": 2.82,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T06:00:00Z",
+      "ngi": 0.6581,
+      "market_breadth": 69.66,
+      "btc_price": 99080,
+      "btc_change_percent": 1.8,
+      "dngi": 0.0142,
+      "dbreadth": 3.76,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T06:30:00Z",
+      "ngi": 0.6544,
+      "market_breadth": 69.1,
+      "btc_price": 99110,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0037,
+      "dbreadth": -0.56,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T07:00:00Z",
+      "ngi": 0.6255,
+      "market_breadth": 72.37,
+      "btc_price": 99140,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0289,
+      "dbreadth": 3.27,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T07:30:00Z",
+      "ngi": 0.5999,
+      "market_breadth": 72.59,
+      "btc_price": 99170,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0256,
+      "dbreadth": 0.22,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T08:00:00Z",
+      "ngi": 0.5957,
+      "market_breadth": 71.5,
+      "btc_price": 99200,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0042,
+      "dbreadth": -1.09,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T08:30:00Z",
+      "ngi": 0.5835,
+      "market_breadth": 73.64,
+      "btc_price": 99230,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0122,
+      "dbreadth": 2.14,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T09:00:00Z",
+      "ngi": 0.5811,
+      "market_breadth": 70.42,
+      "btc_price": 99260,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0024,
+      "dbreadth": -3.22,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T09:30:00Z",
+      "ngi": 0.5897,
+      "market_breadth": 71.28,
+      "btc_price": 99290,
+      "btc_change_percent": 1.8,
+      "dngi": 0.0086,
+      "dbreadth": 0.86,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T10:00:00Z",
+      "ngi": 0.5791,
+      "market_breadth": 67.67,
+      "btc_price": 99320,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0106,
+      "dbreadth": -3.61,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T10:30:00Z",
+      "ngi": 0.6033,
+      "market_breadth": 67.46,
+      "btc_price": 99350,
+      "btc_change_percent": 1.8,
+      "dngi": 0.0242,
+      "dbreadth": -0.21,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T11:00:00Z",
+      "ngi": 0.6232,
+      "market_breadth": 65.65,
+      "btc_price": 99380,
+      "btc_change_percent": 1.8,
+      "dngi": 0.0199,
+      "dbreadth": -1.81,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T11:30:00Z",
+      "ngi": 0.6139,
+      "market_breadth": 62.58,
+      "btc_price": 99410,
+      "btc_change_percent": 1.8,
+      "dngi": -0.0093,
+      "dbreadth": -3.07,
+      "beu": 0.0
+    },
+    {
+      "timestamp": "2026-11-27T12:00:00Z",
+      "ngi": 0.6724,
+      "market_breadth": 68.9,
+      "btc_price": 99440,
+      "btc_change_percent": 1.8,
+      "dngi": 0.0585,
+      "dbreadth": 6.32,
+      "beu": 0.0
+    }
+  ]
+}

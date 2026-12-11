@@ -43,7 +43,7 @@ const fr = {
   "dash.opps": "Meilleures opportunités", "dash.keys": "Indicateurs clés", "dash.btc": "BTC Change (24h)",
   "dash.chartTitle": "Évolution du NGI et de la Market Breadth", "dash.chartNote": "Market Breadth ramenée à l'échelle 0–1 (% ÷ 100). Heures en UTC.",
   "dash.distTitle": "Répartition des actifs", "dash.assetsUnit": "actifs", "dash.noChart": "Pas assez de données pour tracer le graphique.",
-  "tbl.rank": "#", "tbl.symbol": "Symbole", "tbl.name": "Nom", "nav.close": "Fermer le menu",
+  "tbl.rank": "#", "tbl.symbol": "Symbole", "tbl.name": "Nom", "nav.close": "Fermer le menu", "dash.demo": "Données de démonstration (mode développement) : ces valeurs ne sont pas réelles.", "dash.cacheStale": "Les données de l'API sont en cache et plus à jour. Âge :", "dash.sec": "s",
 } as const;
 
 type Key = keyof typeof fr;
@@ -90,7 +90,7 @@ const en: Record<Key, string> = {
   "dash.opps": "Best opportunities", "dash.keys": "Key indicators", "dash.btc": "BTC Change (24h)",
   "dash.chartTitle": "NGI and Market Breadth over time", "dash.chartNote": "Market Breadth scaled to 0–1 (% ÷ 100). Times in UTC.",
   "dash.distTitle": "Asset distribution", "dash.assetsUnit": "assets", "dash.noChart": "Not enough data to draw the chart.",
-  "tbl.rank": "#", "tbl.symbol": "Symbol", "tbl.name": "Name", "nav.close": "Close menu",
+  "tbl.rank": "#", "tbl.symbol": "Symbol", "tbl.name": "Name", "nav.close": "Close menu", "dash.demo": "Demo data (development mode): these values are not real.", "dash.cacheStale": "API data is cached and no longer fresh. Age:", "dash.sec": "s",
 };
 
 export type Lang = "fr" | "en";

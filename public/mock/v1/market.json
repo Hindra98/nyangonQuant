@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "technology": "NyangonQuant",
+  "timestamp": "2026-11-27T12:00:00Z",
+  "market": {
+    "ngi": 0.6724,
+    "market_breadth": 68.9,
+    "btc_change_percent": 1.8,
+    "assets_count": 90,
+    "classification_counts": {
+      "qualified_5_of_5": 9,
+      "watch_priority_4_of_5": 36,
+      "watch_secondary_3_of_5": 27,
+      "invalid_data": 18
+    }
+  },
+  "cache": { "cached": true, "stale": false, "age_seconds": 12 }
+}

@@ -31,6 +31,8 @@ export default function Dashboard() {
       </div>
 
       <div role="status" aria-live="polite">
+        {d?.mock && <p className="mb-6 rounded-xl border border-sky-brand/30 bg-sky-brand/10 px-4 py-3 text-sky-brand">{t("dash.demo")}</p>}
+        {d?.stale && status === "online" && <p className="mb-6 rounded-xl border border-warn/30 bg-warn/10 px-4 py-3 text-warn">{t("dash.cacheStale")} {d.cacheAgeSeconds ?? "—"} {t("dash.sec")}</p>}
         {status === "stale" && d && <p className="mb-6 rounded-xl border border-warn/30 bg-warn/10 px-4 py-3 text-warn">{t("dash.unavailable")}. {t("dash.staleMsg")} {fmtDate(d.lastUpdated, lang)}</p>}
         {status === "offline" && !d && <p className="mb-6 rounded-xl border border-down/30 bg-down/10 px-4 py-3 text-down">{t("dash.unavailable")}. {t("dash.noData")}</p>}
       </div>
@@ -43,15 +45,16 @@ export default function Dashboard() {
             <KpiCard title={t("dash.breadth")} value={d.marketBreadth} suffix=" %" delta={d.dBreadth} digits={2} deltaDigits={2} spark={hist.map((p) => p.breadth)} color={CHART.breadth}
               extra={<>
                 <div className="h-2 overflow-hidden rounded-full bg-night-700" role="img" aria-label={`${d.marketBreadth} %`}><div className="h-full rounded-full bg-up" style={{ width: `${Math.min(100, Math.max(0, d.marketBreadth))}%` }} /></div>
-                {d.participationLevel && <p className="mt-2">{t("dash.level")} : <strong className="text-white">{d.participationLevel}</strong></p>}
               </>} />
             <KpiCard title={t("dash.beu")} value={d.beu} delta={d.dBeu} digits={2} deltaDigits={2}
-              extra={<p>{t("dash.interp")} : <strong className="text-white">{d.beuInterpretation ?? dir(d.dBeu) ?? "—"}</strong></p>} />
+              extra={<p>{t("dash.interp")} : <strong className="text-white">{dir(d.dBeu) ?? "—"}</strong></p>} />
           </div>
-          <div className="grid gap-4 md:grid-cols-2">
-            <StateCard title={t("dash.state")} value={d.marketState} />
-            <StateCard title={t("dash.regime")} value={d.marketRegime} />
-          </div>
+          {(d.marketState || d.marketRegime) && (
+            <div className="grid gap-4 md:grid-cols-2">
+              {d.marketState && <StateCard title={t("dash.state")} value={d.marketState} />}
+              {d.marketRegime && <StateCard title={t("dash.regime")} value={d.marketRegime} />}
+            </div>
+          )}
 
           {/* Ligne 1 : tableau + indicateurs clés */}
           <div className="grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">

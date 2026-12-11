@@ -9,11 +9,13 @@ npm run dev        # utilise public/mock/market.json (données de démo, dévelo
 npm run build      # génère dist/
 ```
 
-## Changer l'adresse de l'API
-1. Copiez `.env.example` en `.env.production` et modifiez `VITE_API_URL` (+ `VITE_SITE_URL`).
-2. Si les noms des champs JSON diffèrent, adaptez uniquement `normalize()` dans `src/lib/market.ts`.
-3. Côté FastAPI : autorisez le domaine du site dans CORS (`allow_origins`) et ajoutez une limitation de débit.
-4. Mettez à jour `connect-src` dans `vercel.json` (ou `_headers` sur Netlify) avec le domaine de l'API.
+## Connexion à l'API (clé X-API-Key)
+Le navigateur n'appelle **jamais** l'API directement. Il appelle `/api/v1/<nom>` ; un relais serveur (`api/v1/[...path].ts`, fonction Vercel) ajoute l'en-tête `X-API-Key` puis interroge l'API NyangonQuant. La clé reste côté serveur (une variable `VITE_*` serait visible par tous les visiteurs).
+1. Vercel > Settings > Environment Variables : `NYANGONQUANT_API_URL` (adresse de base de l'API) et `NYANGONQUANT_API_KEY`.
+2. Endpoints utilisés (liste blanche, lecture seule) : `/v1/market`, `/v1/indicators`, `/v1/top20`, `/v1/history`. Les réponses sont mises en cache 30 s côté relais.
+3. Si l'API change de format : adaptez uniquement `src/lib/market.ts` (types dans `src/lib/api-types.ts`).
+4. Développement : par défaut `VITE_USE_MOCK=true` (données de démonstration dans `public/mock/v1`, bandeau « démo » affiché). Pour la vraie API : créez `.env.local` avec `VITE_USE_MOCK=false`, `NYANGONQUANT_API_URL` et `NYANGONQUANT_API_KEY` (le serveur de dev joue le rôle du relais).
+5. Autre hébergeur que Vercel (VPS, Netlify) : recréez le relais (même logique) ou un proxy Nginx qui ajoute l'en-tête `X-API-Key`.
 
 ## Modifier le site
 - Textes FR/EN : `src/lib/i18n.tsx` · Email et réseaux : `src/lib/site.ts`
@@ -29,9 +31,9 @@ Vercel ou Netlify : build `npm run build`, dossier `dist`. `vercel.json` gère l
 ## SEO : étape suivante recommandée
 Le site est une SPA (Google exécute le JavaScript). Pour un SEO maximal, ajoutez du pré-rendu statique (`vite-react-ssg`) et une image `public/og-image.png` (1200×630).
 
-## Dashboard : format des données (voir `public/mock/market.json`)
-- `assets[]` : `rank, symbol, name, o_r, i, risk, u, v, t, color` et `logo` optionnel (ex. `/logos/btc.svg`, à placer dans `public/logos/`). Sans `logo`, une pastille colorée avec l'initiale est affichée.
-- `history[]` : `{ t (ISO UTC), ngi (0–1), breadth (en %) }`, trié ou non. Le graphique trace la Breadth ÷ 100.
-- `distribution` : `qualified, watch_priority, watch_secondary, invalid_data` (nombres d'actifs).
-- `btc_change` : variation BTC 24 h en %.
-- Couleurs des graphiques : `src/lib/theme.ts`.
+## Dashboard : correspondance avec l'API
+- Cartes NGI / Breadth / BTC / actifs : `/v1/market`. dNGI, dBreadth, BEU : `/v1/indicators`. Variation du BEU : calculée à partir des deux derniers points de `/v1/history` (l'API ne la fournit pas).
+- Tableau : `/v1/top20` (colonnes I, Risk, U, V, T). La colonne **O/R** n'apparaît que si l'API fournit un champ `o_r`.
+- Graphique : `/v1/history` (24 dernières heures ; Breadth ÷ 100 pour l'échelle 0–1). Répartition : `classification_counts` de `/v1/market`.
+- Market State / Market Regime : affichés seulement si `/v1/market` les fournit (absents de l'API actuelle).
+- Logos : champ non fourni par l'API ; pastille colorée par défaut. Couleurs : `src/lib/theme.ts`.

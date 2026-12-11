@@ -10,7 +10,8 @@ export const SITE = {
 };
 
 export const API = {
-  url: (import.meta.env.VITE_API_URL as string | undefined) ?? "https://api.nyangonquant.com/market",
+  // Le navigateur n'appelle jamais l'API directement : il passe par le relais /api (clé côté serveur).
+  mock: import.meta.env.VITE_USE_MOCK === "true",
   refreshMs: Math.max(15, Number(import.meta.env.VITE_REFRESH_SECONDS) || 60) * 1000,
   timeoutMs: 10_000,
 };
