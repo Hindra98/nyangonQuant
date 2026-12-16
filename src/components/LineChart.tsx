@@ -6,7 +6,6 @@ import {
   Area,
   CartesianGrid,
   ComposedChart,
-  Legend,
   Line,
   ResponsiveContainer,
   Tooltip,
@@ -110,7 +109,7 @@ export function LineChart({ points }: { points: HistoryPoint[] }) {
     <div ref={ref} className="w-full">
       <ul className="mb-2 flex gap-4 text-sm text-slate-300">
         <li className="flex items-center gap-2"><span className="size-2.5 rounded-full" style={{ background: CHART.ngi }} />NGI <strong className="text-white">{last.ngi.toFixed(4)}</strong></li>
-        <li className="flex items-center gap-2"><span className="size-2.5 rounded-full" style={{ background: CHART.breadth }} />Breadth <strong className="text-white">{(last.breadth * 100).toFixed(1)} %</strong></li>
+        {/* <li className="flex items-center gap-2"><span className="size-2.5 rounded-full" style={{ background: CHART.breadth }} />Breadth <strong className="text-white">{(last.breadth * 100).toFixed(1)} %</strong></li> */}
         <li className="flex items-center gap-2"><span className="size-2.5 rounded-full" style={{ background: CHART.btcPrice }} />BTC Price <strong className="text-white">{nf.format(last.btcPrice)}</strong></li>
       </ul>
       {w > 0 && (
