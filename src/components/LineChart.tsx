@@ -182,7 +182,7 @@ export function LineChart({ points }: { points: HistoryPoint[] }) {
                   ? [`$${value?.toLocaleString()}`, name]
                   : [value, name]}
               
-              labelFormatter={(label) => <strong>Observation {hh(label)}</strong>}
+              labelFormatter={(label) => <strong>Observation {hh(label as number)}</strong>}
             />
 
             {/* Légende en haut à gauche */}

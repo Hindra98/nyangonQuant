@@ -16,10 +16,10 @@ const Mini = ({ label, children }: { label: string; children: React.ReactNode })
 
 export default function Dashboard() {
   const { t, lang } = useI18n();
-  const { data: d, status, refresh } = useMarketData();
+  const { data: d, status } = useMarketData();
   const statusLabel = { loading: t("dash.loading"), online: t("dash.online"), stale: t("dash.stale"), offline: t("dash.offline") }[status];
   const dot = { loading: "bg-slate-500", online: "bg-up", stale: "bg-warn", offline: "bg-down" }[status];
-  const dir = (x: number | null) => (x === null ? null : x > 0 ? t("dash.interp.up") : x < 0 ? t("dash.interp.down") : t("dash.interp.flat"));
+  // const dir = (x: number | null) => (x === null ? null : x > 0 ? t("dash.interp.up") : x < 0 ? t("dash.interp.down") : t("dash.interp.flat"));
   const hist = d?.history ?? [];
 
   return (
