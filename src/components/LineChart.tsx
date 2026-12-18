@@ -89,6 +89,7 @@ export function LineChart({ points }: { points: HistoryPoint[] }) {
   const yTicks = Array.from({ length: Math.round(top / 0.25) + 1 }, (_, i) => i * 0.25);
   const nf = new Intl.NumberFormat(lang === "fr" ? "fr-FR" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+  console.log("yTicks", yTicks)
   const x0 = marketData[0].observation, x1 = marketData[marketData.length - 1].observation;
   const span = x1 - x0;
   const step = span > 12 * 3600_000 ? 4 * 3600_000 : span > 3 * 3600_000 ? 3600_000 : 15 * 60_000;
@@ -138,9 +139,8 @@ export function LineChart({ points }: { points: HistoryPoint[] }) {
             {/* Axe Y Gauche : NGI */}
             <YAxis
               yAxisId="left"
-              domain={[0.0, 1.0]}
-              ticks={yTicks.map(y=>nf.format(y)).slice(0, 6)}
-              // tickFormatter={(val) => val.toFixed(1)}
+              domain={[yTicks[0], yTicks[yTicks.length - 1]]}
+              ticks={yTicks}
               tick={{ fontSize: 12, fill: "#94a3b8" }}
               stroke="rgba(148,163,184,.15)"
               label={{

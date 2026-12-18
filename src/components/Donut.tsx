@@ -17,7 +17,7 @@ export function Donut({ dist }: { dist: Distribution }) {
   const nf = new Intl.NumberFormat(lang === "fr" ? "fr-FR" : "en-US", { maximumFractionDigits: 0 });
   let acc = 0;
   return (
-    <div className="flex flex-col items-center gap-6 sm:flex-row">
+    <div className="flex flex-col items-center gap-6">
       <svg viewBox="0 0 200 200" className="size-44 shrink-0 -rotate-90" role="img" aria-label={rows.map((r) => `${r.label} ${r.v}`).join(", ")}>
         <circle cx="100" cy="100" r={R} fill="none" stroke="rgba(148,163,184,.12)" strokeWidth="26" />
         {total > 0 && rows.map((r) => {

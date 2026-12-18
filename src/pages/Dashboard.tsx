@@ -65,7 +65,7 @@ export default function Dashboard() {
               <h2 className="mb-3 font-bold text-white">{t("dash.keys")}</h2>
               <dl className="grid grid-cols-2 gap-3">
                 <Mini label="NGI">{fmt(d.ngi, 4, lang)}<div className="text-sm"><Delta value={d.dNgi} /></div></Mini>
-                <Mini label="Market Breadth">{fmt(d.marketBreadth, 1, lang)} %<div className="text-sm"><Delta value={d.dBreadth} digits={1} suffix=" %" /></div></Mini>
+                <Mini label="Market Breadth">{fmt(d.marketBreadth * 100, 2, lang)} %<div className="text-sm"><Delta value={d.dBreadth} digits={1} suffix=" %" /></div></Mini>
                 <Mini label={t("dash.btc")}><span className={d.btcChange === null ? "" : d.btcChange >= 0 ? "text-up" : "text-down"}>{fmt(d.btcChange, 1, lang, true)} %</span></Mini>
                 <Mini label={t("dash.assets")}>{fmt(d.assetsAnalyzed, 0, lang)}</Mini>
               </dl>
