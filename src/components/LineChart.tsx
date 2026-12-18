@@ -41,8 +41,6 @@ export function LineChart2({ points }: { points: HistoryPoint[] }) {
   const last = data[data.length - 1];
   const nf = new Intl.NumberFormat(lang === "fr" ? "fr-FR" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-  console.log("xTicks data:", xTicks);
-  console.log("yTicks data:", yTicks);
   return (
     <div ref={ref} className="w-full">
       <ul className="mb-2 flex gap-4 text-sm text-slate-300">
@@ -101,10 +99,6 @@ export function LineChart({ points }: { points: HistoryPoint[] }) {
 
   const btcTicks = marketData.map((d) => d.btcPrice).sort();
 
-  console.log("xTicks data:", xTicks);
-  console.log("xTicks.map(x=>hh(x)) data:", xTicks.map(x=>hh(x)));
-  console.log("yTicks data:", yTicks);
-  console.log("btcTicks data:", btcTicks);
   return (
     <div ref={ref} className="w-full">
       <ul className="mb-2 flex gap-4 text-sm text-slate-300">
@@ -184,13 +178,11 @@ export function LineChart({ points }: { points: HistoryPoint[] }) {
             />
 
             <Tooltip
-              formatter={(value?: ValueType, name?: NameType) =>{
-                console.log("Tooltip formatter:", value, name);
-                return name === "BTC"
+              formatter={(value?: ValueType, name?: NameType) =>name === "BTC"
                   ? [`$${value?.toLocaleString()}`, name]
                   : [value, name]}
-              }
-              labelFormatter={(label) => <strong>Observation {label}</strong>}
+              
+              labelFormatter={(label) => <strong>Observation {hh(label)}</strong>}
             />
 
             {/* Légende en haut à gauche */}

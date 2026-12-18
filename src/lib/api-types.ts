@@ -15,7 +15,7 @@ export interface ApiIndicators {
 }
 export interface ApiRanking {
   symbol: string; name: string; price: number; I: number; U: number; V: number; T: number; risk: number; exposure: number;
-  market_cap: number; volume: number; kraken_symbol: string; classification: string; o_r?: number;
+  market_cap: number; volume: number; kraken_symbol: string; classification: string; o_r?: number; asset_index: number;uncertainty: number;volatility: number;trend: number;
 }
 export interface ApiTop20 { success: boolean; timestamp: string; count: number; ranking: ApiRanking[]; cache?: CacheInfo }
 export interface ApiHistoryItem {

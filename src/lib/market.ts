@@ -64,10 +64,17 @@ const num = (v: unknown): number | null =>
 const str = (v: unknown): string | null =>
   typeof v === "string" && v.trim() ? v.trim() : null;
 
+
+
 async function get<T extends { success: boolean }>(
   name: string,
   signal: AbortSignal,
 ): Promise<T> {
+  
+  // const base = import.meta.env.VITE_NYANGONQUANT_API_URL;
+  // const key = import.meta.env.VITE_NYANGONQUANT_API_KEY;
+  // console.log(`Fetching ${name} from ${base} (mock=${API.mock})`);
+  // if (!base) throw new Error("Missing NYANGONQUANT_API_URL");
   const url = API.mock ? `/mock/v1/${name}.json` : `/api/v1/${name}`;
   const res = await fetch(url, {
     headers: { Accept: "application/json" },
@@ -165,11 +172,11 @@ export async function fetchMarket(signal: AbortSignal): Promise<MarketData> {
             symbol: String(r.symbol).toUpperCase(),
             name: r.name ?? r.symbol,
             or: num(r.o_r),
-            i: num(r.I),
+            i: num(r.asset_index),
             risk: num(r.risk),
-            u: num(r.U),
-            v: num(r.V),
-            t: num(r.T),
+            u: num(r.uncertainty),
+            v: num(r.volatility),
+            t: num(r.trend),
             color: null,
             logo: null,
           }))

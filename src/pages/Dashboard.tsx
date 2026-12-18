@@ -27,7 +27,7 @@ export default function Dashboard() {
       <Seo title={t("dash.title")} description={t("dash.desc")} path="/market-dashboard" />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <PageHead h1={t("dash.h1")} lead={t("dash.lead")} />
-        <button onClick={() => void refresh()} className="mb-10 rounded-xl border border-sky-brand/40 px-4 py-2.5 text-sm font-bold text-sky-brand hover:bg-sky-brand/10">{t("dash.refresh")}</button>
+        {/* <button onClick={() => void refresh()} className="mb-10 rounded-xl border border-sky-brand/40 px-4 py-2.5 text-sm font-bold text-sky-brand hover:bg-sky-brand/10">{t("dash.refresh")}</button> */}
       </div>
 
       <div role="status" aria-live="polite">
@@ -42,12 +42,11 @@ export default function Dashboard() {
           <div className="grid gap-4 md:grid-cols-3">
             <KpiCard title={t("dash.ngi")} value={d.ngi} delta={d.dNgi} digits={4} deltaDigits={4} spark={hist.map((p) => p.ngi)} color={CHART.ngi}
               extra={<p className="text-slate-400">{t("dash.updated")} : {fmtDate(d.lastUpdated, lang)}</p>} />
-            <KpiCard title={t("dash.breadth")} value={d.marketBreadth} suffix=" %" delta={d.dBreadth} digits={2} deltaDigits={2} spark={hist.map((p) => p.breadth)} color={CHART.breadth}
+            <KpiCard title={t("dash.breadth")} value={d.marketBreadth*100} suffix=" %" delta={d.dBreadth} digits={2} deltaDigits={2} spark={hist.map((p) => p.breadth)} color={CHART.breadth}
               extra={<>
                 <div className="h-2 overflow-hidden rounded-full bg-night-700" role="img" aria-label={`${d.marketBreadth} %`}><div className="h-full rounded-full bg-up" style={{ width: `${Math.min(100, Math.max(0, d.marketBreadth))}%` }} /></div>
               </>} />
-            <KpiCard title={t("dash.beu")} value={d.beu} delta={d.dBeu} digits={2} deltaDigits={2}
-              extra={<p>{t("dash.interp")} : <strong className="text-white">{dir(d.dBeu) ?? "—"}</strong></p>} />
+            <KpiCard title={t("dash.beu")} value={d.beu} delta={null} digits={2} deltaDigits={2} />
           </div>
           {(d.marketState || d.marketRegime) && (
             <div className="grid gap-4 md:grid-cols-2">
