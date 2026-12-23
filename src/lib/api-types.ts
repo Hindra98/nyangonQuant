@@ -14,7 +14,7 @@ export interface ApiIndicators {
   indicators: { ngi: number; market_breadth: number; btc_price: number; btc_change_percent: number; dngi: number; dbreadth: number; beu: number };
 }
 export interface ApiRanking {
-  symbol: string; name: string; price: number; I: number; U: number; V: number; T: number; risk: number; exposure: number;
+  symbol: string; image_url: string; name: string; price: number; I: number; U: number; V: number; T: number; risk: number; exposure: number;
   market_cap: number; volume: number; kraken_symbol: string; classification: string; o_r?: number; asset_index: number;uncertainty: number;volatility: number;trend: number;
 }
 export interface ApiTop20 { success: boolean; timestamp: string; count: number; ranking: ApiRanking[]; cache?: CacheInfo }

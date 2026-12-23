@@ -178,7 +178,7 @@ export async function fetchMarket(signal: AbortSignal): Promise<MarketData> {
             v: num(r.volatility),
             t: num(r.trend),
             color: null,
-            logo: null,
+            logo: r?.image_url??null,
           }))
         : [],
     distribution: cc

@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-    "author": {
+  "author": {
     "name": "Vadiny Fotsing",
     "username": "hindra98",
     "email": "vadinyfotsing@gmail.com",
@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.0",
+    "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7",
