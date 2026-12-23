@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 
 type Block =
   | { type: "p"; text: string }
