@@ -41,7 +41,7 @@ const fr = {
   "contact.title": "Contact | NyangonQuant", "contact.desc": "Contactez l'équipe NyangonQuant par e-mail, X, Telegram ou TikTok.",
   "contact.h1": "Contact", "contact.lead": "Une question sur NyangonQuant ? Écrivez-nous.", "contact.btn": "Contacter l'équipe", "contact.email": "E-mail professionnel", "contact.social": "Réseaux officiels",
   "dash.opps": "Meilleures opportunités", "dash.keys": "Indicateurs clés", "dash.btc": "BTC Change (24h)",
-  "dash.chartTitle": "Évolution du NGI et du Bitcoin", "dash.chartNote": "Heures en UTC.",
+  "dash.chartTitle": "Évolution du NGI et du Bitcoin", "dash.chartNote": "Heures en UTC.", "dash.chartYAxis":"Prix du BTC (USD)",
   "dash.distTitle": "Répartition des actifs", "dash.assetsUnit": "actifs", "dash.noChart": "Pas assez de données pour tracer le graphique.",
   "tbl.rank": "#", "tbl.symbol": "Symbole", "tbl.name": "Nom", "nav.close": "Fermer le menu", "dash.demo": "Données de démonstration (mode développement) : ces valeurs ne sont pas réelles.", "dash.cacheStale": "Les données de l'API sont en cache et plus à jour. Âge :", "dash.sec": "s",
 } as const;
@@ -105,7 +105,7 @@ const en: Record<Key, string> = {
   "contact.title": "Contact | NyangonQuant", "contact.desc": "Contact the NyangonQuant team by e-mail, X, Telegram or TikTok.",
   "contact.h1": "Contact", "contact.lead": "A question about NyangonQuant? Write to us.", "contact.btn": "Contact the team", "contact.email": "Professional e-mail", "contact.social": "Official channels",
   "dash.opps": "Best opportunities", "dash.keys": "Key indicators", "dash.btc": "BTC Change (24h)",
-  "dash.chartTitle": "NGI and Bitcoin over time", "dash.chartNote": "Times in UTC.",
+  "dash.chartTitle": "NGI and Bitcoin over time", "dash.chartNote": "Times in UTC.", "dash.chartYAxis":"BTC Price (USD)",
   "dash.distTitle": "Asset distribution", "dash.assetsUnit": "assets", "dash.noChart": "Not enough data to draw the chart.",
   "tbl.rank": "#", "tbl.symbol": "Symbol", "tbl.name": "Name", "nav.close": "Close menu", "dash.demo": "Demo data (development mode): these values are not real.", "dash.cacheStale": "API data is cached and no longer fresh. Age:", "dash.sec": "s",
 };

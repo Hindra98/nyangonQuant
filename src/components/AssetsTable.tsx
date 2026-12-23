@@ -8,7 +8,7 @@ const hue = (sym: string) => `hsl(${[...sym].reduce((h, c) => (h * 31 + c.charCo
 /** Logo : champ `logo` de l'API (ex. /logos/btc.svg) si présent, sinon pastille colorée avec l'initiale. */
 function AssetLogo({ a }: { a: Asset }) {
   const [broken, setBroken] = useState(false);
-  if (a.logo && !broken) return <img src={a.logo} alt="" width={24} height={24} className="size-6 rounded-full" loading="lazy" onError={() => setBroken(true)} />;
+  if (a.logo && !broken) return <img src={a.logo} alt="" width={24} height={24} referrerPolicy="no-referrer" decoding="async" className="size-6 rounded-full" loading="lazy" onError={() => setBroken(true)} />;
   return <span aria-hidden="true" className="grid size-6 place-items-center rounded-full text-xs font-extrabold text-white" style={{ background: a.color ?? hue(a.symbol) }}>{a.symbol[0]}</span>;
 }
 
@@ -18,7 +18,7 @@ export function AssetsTable({ assets }: { assets: Asset[] }) {
   const cols = all.filter(([, k]) => k !== "or" || assets.some((a) => a.or !== null)); // O/R : non fourni par l'API pour l'instant
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[34rem] text-sm">
+      <table className="w-full min-w-136 text-sm">
         <thead>
           <tr className="border-b border-white/8 text-left text-slate-400">
             <th scope="col" className="py-2 pr-2 font-semibold">{t("tbl.rank")}</th>

@@ -93,6 +93,7 @@ export function LineChart({ points }: { points: HistoryPoint[] }) {
   const x0 = marketData[0].observation, x1 = marketData[marketData.length - 1].observation;
   const span = x1 - x0;
   const step = span > 12 * 3600_000 ? 4 * 3600_000 : span > 3 * 3600_000 ? 3600_000 : 15 * 60_000;
+  // const step = span > 12 * 3600_000 ? 4 * 3600_000 : span > 3 * 3600_000 ? 3600_000 : 15 * 60_000;
   const xTicks: number[] = [];
   for (let x = Math.ceil(x0 / step) * step; x <= x1; x += step) xTicks.push(x);
   const hh = (x: number) => { const d = new Date(x); return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`; };
@@ -128,7 +129,7 @@ export function LineChart({ points }: { points: HistoryPoint[] }) {
               tick={{ fontSize: 12, fill: "#94a3b8" }}
               stroke="rgba(148,163,184,.15)"
               label={{
-                value: "Observation",
+                value: `Observation (${t("dash.chartNote")})`,
                 position: "insideBottom",
                 offset: -15,
                 fontSize: 13,
@@ -164,7 +165,7 @@ export function LineChart({ points }: { points: HistoryPoint[] }) {
               tick={{ fontSize: 12, fill: "#94a3b8" }}
               stroke="rgba(148,163,184,.15)"
               label={{
-                value: "BTC Price (USD)",
+                value: t("dash.chartYAxis"),
                 angle: -90,
                 position: "insideRight",
                 offset: -10,
@@ -182,7 +183,7 @@ export function LineChart({ points }: { points: HistoryPoint[] }) {
                   ? [`$${value?.toLocaleString()}`, name]
                   : [value, name]}
               
-              labelFormatter={(label) => <strong>Observation {hh(label as number)}</strong>}
+              labelFormatter={(label) => <strong className="text-black">Observation {hh(label as number)}</strong>}
             />
 
             {/* Légende en haut à gauche */}
@@ -226,7 +227,6 @@ export function LineChart({ points }: { points: HistoryPoint[] }) {
         </ResponsiveContainer>
       </div>
       )}
-      <p className="mt-1 text-xs text-slate-500">{t("dash.chartNote")}</p>
     </div>
   );
 }
