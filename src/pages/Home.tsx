@@ -5,6 +5,7 @@ import { Delta } from "../components/Delta";
 import { useI18n } from "../lib/i18n";
 import { fmt, tone, toneClass } from "../lib/format";
 import { useMarketData } from "../hooks/useMarketData";
+import { RichText } from "../components/RichText";
 
 export default function Home() {
   const { t, lang } = useI18n();
@@ -26,7 +27,7 @@ export default function Home() {
           {live ? (
             <dl className="mt-4 grid grid-cols-2 gap-4">
               <div><dt className="text-xs text-slate-500">NGI</dt><dd className="text-3xl font-extrabold text-white">{fmt(live.ngi, 4, lang)}</dd><Delta value={live.dNgi} /></div>
-              <div><dt className="text-xs text-slate-500">Market Breadth</dt><dd className="text-3xl font-extrabold text-white">{fmt(live.marketBreadth, 2, lang)} %</dd><Delta value={live.dBreadth} digits={2} /></div>
+              <div><dt className="text-xs text-slate-500">Market Breadth</dt><dd className="text-3xl font-extrabold text-white">{fmt(live.marketBreadth*100, 2, lang)} %</dd><Delta value={live.dBreadth} digits={2} /></div>
               {live.marketState && <div className="col-span-2"><span className={`inline-block rounded-lg border px-3 py-1 text-sm font-bold ${toneClass[tone(live.marketState)]}`}>{live.marketState}</span></div>}
             </dl>
           ) : <p className="mt-6 text-slate-500">{t("dash.unavailable")}</p>}
@@ -34,7 +35,7 @@ export default function Home() {
       </div>
       <div className="mx-auto grid max-w-6xl gap-4 px-4 sm:grid-cols-3">
         {pillars.map(([a, b], i) => (
-          <Card key={a}><h2 className="font-bold text-white">{["NGI", "Market Breadth", "BEU"][i]} – {t(a)}</h2><p className="mt-2 text-slate-400">{t(b)}</p></Card>
+          <Card key={a}><h2 className="font-bold text-white">{["NGI", "Market Breadth", "BEU"][i]} – {t(a)}</h2><p className="mt-2 text-slate-400"><RichText text={t(b)} /></p></Card>
         ))}
       </div>
     </>

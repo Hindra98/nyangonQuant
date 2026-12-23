@@ -44,6 +44,7 @@ export default function Contact() {
                   title={s.title}
                   target="_blank"
                   rel="noopener noreferrer me"
+                  aria-label={s.title}
                   className="font-bold text-white hover:text-sky-brand flex items-center gap-2"
                 >
                   <Icon className="h-5 w-5" />
